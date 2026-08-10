@@ -1,2 +1,23 @@
-# symmetric-key-cipher
-Java implementation of a symmetric key block cipher for encrypting and decrypting text files using a 10-round Feistel network with key scheduling, S-box substitution, and permutation.
+# Symmetric-Key Cipher
+A Java implementation of a symmetric-key block cipher for encrypting and decrypting text files.
+
+## Overview
+This project implements a custom 10-round Feistel network cipher in Java.
+The cipher processes data in 64-bit blocks and supports:
+- Text file encryption
+- Text file decryption
+- User-provided secret keys
+- Binary data processing
+
+## Algorithm
+Each 64-bit block is divided into two 32-bit halves:
+$$
+L_{i+1}=R_i
+$$
+$$
+R_{i+1}=L_i \oplus f(R_i,k_i)
+$$
+The round function includes:
+1. XOR operation with the round key
+2. S-box substitution
+3. Bit permutation
