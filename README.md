@@ -11,12 +11,13 @@ The cipher processes data in 64-bit blocks and supports:
 
 ## Algorithm
 Each 64-bit block is divided into two 32-bit halves:
-$$
-L_{i+1}=R_i
-$$
-$$
-R_{i+1}=L_i \oplus f(R_i,k_i)
-$$
+
+```text
+L(i+1) = R(i)
+
+R(i+1) = L(i) XOR f(R(i), k(i))
+```
+
 The round function includes:
 1. XOR operation with the round key
 2. S-box substitution
